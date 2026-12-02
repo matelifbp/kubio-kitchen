@@ -7,261 +7,247 @@
 <meta name="description" content="会社をクビになった男が、1食100円以内で生きる記録。クビ男の貧乏メシ日記で使っている調理器具・食材・調味料を紹介します。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #fff7f2;
+    --bg: #f7f3ed;
     --paper: #ffffff;
-    --ink: #2b2222;
-    --sub: #6f6260;
-    --coral: #ff7050;
-    --coral-dark: #e0553a;
-    --yellow: #ffd24a;
-    --navy: #1f2a44;
-    --line: #f0e2da;
-    --pink: #f8c8cd;
-    --teal: #acdcde;
+    --ink: #2a2420;
+    --sub: #7a6e66;
+    --line: #e6ddd2;
+    --kraft: #b48a5a;
+    --kraft-soft: #efe5d8;
+    --accent: #e2603f;
+    --accent-dark: #c74c2d;
+    --navy: #23262e;
+    --gut: clamp(16px, 4vw, 64px);
+    --serif: "Shippori Mincho", "Noto Serif JP", serif;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
     margin: 0;
-    background: var(--cream);
+    background: var(--bg);
     color: var(--ink);
     font-family: "Noto Sans JP", system-ui, sans-serif;
     line-height: 1.75;
+    overflow-x: hidden;
   }
   a { color: inherit; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  .wrap { max-width: 1680px; margin: 0 auto; padding: 0 var(--gut); }
 
   /* PR表記 (ステマ規制対応) */
-  .pr-bar {
-    background: var(--navy);
-    color: #fff;
-    font-size: 12px;
-    text-align: center;
-    padding: 6px 16px;
+  .pr-bar { background: var(--ink); color: #fff; font-size: 12px; text-align: center; padding: 6px 16px; letter-spacing: 0.05em; }
+
+  /* 上のメニュー */
+  .site-head {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(247, 243, 237, 0.92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
+  .site-head .wrap { display: flex; align-items: center; gap: 24px; min-height: 66px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 20px; white-space: nowrap; }
+  .logo img { width: 42px; height: 42px; object-fit: cover; object-position: 50% 12%; border-radius: 50%; background: var(--kraft-soft); }
+  .gnav { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .gnav::-webkit-scrollbar { display: none; }
+  .gnav a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .gnav a:hover { background: var(--kraft-soft); }
+  .head-sns { display: flex; gap: 14px; font-size: 13px; }
+  .head-sns a { text-decoration: none; color: var(--sub); }
+  .head-sns a:hover { color: var(--ink); }
 
   /* 見出し部分 */
-  header.hero {
-    position: relative;
-    overflow: hidden;
-    padding: 40px 0 28px;
-  }
-  .hero::before, .hero::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    z-index: 0;
-  }
-  .hero::before { width: 320px; height: 320px; background: var(--pink); top: -140px; right: -110px; }
-  .hero::after  { width: 220px; height: 220px; background: var(--teal); bottom: -120px; left: -90px; }
-  .hero .wrap { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; }
-  .hero-text { flex: 1; min-width: 0; }
-  .label {
-    display: inline-block;
-    background: var(--coral);
-    color: #fff;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 2px 12px;
-    border-radius: 999px;
-  }
-  h1 {
-    font-weight: 900;
-    font-size: clamp(34px, 9vw, 56px);
-    line-height: 1.15;
-    margin: 10px 0 8px;
-    letter-spacing: 0.02em;
-  }
-  h1 span { color: var(--coral); }
-  .lead { margin: 0; font-size: 15px; color: var(--sub); }
-  .hero img { width: clamp(120px, 34vw, 210px); height: auto; flex-shrink: 0; }
+  .hero { padding: clamp(36px, 6vw, 96px) 0 clamp(28px, 4vw, 64px); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: clamp(24px, 5vw, 80px); }
+  .eyebrow { font-size: 12px; letter-spacing: 0.22em; color: var(--kraft); font-weight: 700; }
+  .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(40px, 6vw, 96px); line-height: 1.15; margin: 10px 0 22px; letter-spacing: 0.02em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lead { margin: 0; color: var(--sub); font-size: clamp(15px, 1.2vw, 18px); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 26px; border-radius: 999px; background: var(--ink); color: #fff; border: 1.5px solid var(--ink); }
+  .btn:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: #fff; }
+  .sns { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; font-size: 14px; }
+  .sns a { color: var(--sub); text-underline-offset: 4px; }
+  .sns a:hover { color: var(--ink); }
+  .hero-visual { position: relative; width: 100%; max-width: 580px; justify-self: center; aspect-ratio: 1 / 1; }
+  .hero-visual::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: var(--kraft-soft); }
+  .hero-visual img { position: relative; display: block; width: 76%; height: auto; margin: 10% auto 0; }
+  .chip { position: absolute; background: var(--paper); border-radius: 14px; padding: 10px 16px; box-shadow: 0 10px 28px rgba(42, 36, 32, 0.10); font-size: 12px; line-height: 1.4; color: var(--sub); }
+  .chip b { display: block; font-family: var(--serif); font-size: clamp(20px, 2vw, 28px); color: var(--accent); }
+  .chip.c1 { top: 12%; left: 0; }
+  .chip.c2 { bottom: 10%; right: 0; }
 
-  .sns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .sns a {
-    text-decoration: none;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 4px 14px;
-  }
-  .sns a:hover { background: var(--yellow); }
+  /* カテゴリ */
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.4vw, 22px); }
+  .cat { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; text-decoration: none; color: #fff; background: var(--navy); }
+  .cat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(20, 16, 14, 0.72)); }
+  .cat:hover img { transform: scale(1.05); }
+  .cat span { position: absolute; left: 18px; bottom: 14px; right: 18px; z-index: 1; line-height: 1.3; }
+  .cat small { display: block; font-size: 11px; letter-spacing: 0.22em; opacity: 0.85; }
+  .cat b { font-family: var(--serif); font-size: clamp(18px, 1.8vw, 26px); }
+  .cat i { font-style: normal; font-size: 12px; opacity: 0.85; margin-left: 6px; }
 
   /* セクション */
-  section { padding: 28px 0; }
-  h2 {
-    font-weight: 900;
-    font-size: 24px;
-    margin: 0 0 4px;
-    display: inline-block;
-    background: linear-gradient(transparent 62%, var(--yellow) 62%);
-  }
-  .note { font-size: 14px; color: var(--sub); margin: 4px 0 16px; }
+  section { padding: clamp(40px, 5vw, 80px) 0 0; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 8px 32px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: clamp(18px, 2vw, 30px); }
+  .sec-head .en { font-size: 12px; letter-spacing: 0.24em; color: var(--kraft); font-weight: 700; }
+  .sec-head h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.3; margin: 2px 0 0; }
+  .sec-head .note { margin: 0; font-size: 14px; color: var(--sub); max-width: 46em; }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 12px; }
+  /* 商品カード */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: clamp(14px, 1.6vw, 28px); }
   .card {
-    background: var(--paper);
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: 0 4px 14px rgba(43, 34, 34, 0.06);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    display: flex; flex-direction: column;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    padding-bottom: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
   }
-  .card .tag { font-size: 12px; font-weight: 700; color: var(--coral); }
-  .card h3 { margin: 0; font-size: 17px; line-height: 1.4; }
-  .card p { margin: 0; font-size: 14px; color: var(--sub); flex: 1; }
-  .card .soon {
-    margin-top: 6px;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-    border: 2px dashed var(--line);
-    border-radius: 10px;
-    padding: 6px;
-    color: var(--sub);
-  }
-
-  .card .used { font-size: 12px; color: var(--sub); flex: 0; background: var(--cream); border-radius: 8px; padding: 4px 8px; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(42, 36, 32, 0.08); }
+  .card > * { margin-left: 16px; margin-right: 16px; }
+  .card > .clip, .card > .pic { order: -1; margin: 0 0 14px; }
+  .card .tag { font-size: 11px; letter-spacing: 0.14em; font-weight: 700; color: var(--kraft); }
+  .card h3 { margin-top: 0; margin-bottom: 6px; font-size: 17px; line-height: 1.45; }
+  .card p { margin-top: 0; margin-bottom: 10px; font-size: 13.5px; color: var(--sub); }
+  .card p:not(.used) { flex: 1; }
+  .card .used { font-size: 12px; color: #6b5a48; background: var(--kraft-soft); border-radius: 8px; padding: 5px 10px; }
+  .card .soon { font-size: 13px; font-weight: 700; text-align: center; border: 2px dashed var(--line); border-radius: 10px; padding: 6px; color: var(--sub); }
   .card .buy {
-    display: block; margin-top: 6px; text-decoration: none; font-weight: 700; font-size: 14px; line-height: 1.4;
-    background: var(--coral); color: #fff; border-radius: 10px; padding: 8px 12px;
+    display: block; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line);
+    text-decoration: none; font-size: 13px; font-weight: 700; line-height: 1.45;
   }
-  .card .buy span { display: block; font-size: 11px; font-weight: 400; opacity: 0.9; }
-  .card .buy:hover { background: var(--coral-dark); }
-  .card .clip { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 4px 0; }
-  .card .clip.two { grid-template-columns: 1fr 1fr; }
-  .card .clip video { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: var(--navy); object-fit: cover; }
-  .card img.pic { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; margin: 4px 0; }
-  .pick-note { font-size: 12px; color: var(--sub); margin: 12px 0 0; }
+  .card .buy span {
+    display: block; margin-top: 8px; padding: 9px 12px; border-radius: 999px;
+    background: var(--ink); color: #fff; text-align: center; font-size: 12.5px;
+    transition: background 0.2s;
+  }
+  .card .buy:hover span { background: var(--accent); }
+  .card .clip { position: relative; display: flex; justify-content: center; align-items: center; gap: 6px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--kraft-soft); }
+  .card .clip .bg { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(20px); opacity: 0.55; }
+  .card .clip video { position: relative; height: 100%; width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--navy); }
+  .card .clip.two video { height: auto; width: calc(50% - 3px); border-radius: 8px; }
+  .card img.pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .pick-note { font-size: 12px; color: var(--sub); margin: 16px 0 0; }
   img.imp { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
-
   /* レシピ */
-  .recipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 46%), 1fr)); gap: 12px; }
-  .recipe { display: flex; flex-direction: column; gap: 2px; text-decoration: none; background: var(--paper); border-radius: 16px; padding: 10px; box-shadow: 0 4px 14px rgba(43, 34, 34, 0.06); }
-  .recipe img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; margin-bottom: 6px; }
-  .recipe .tag { font-size: 11px; font-weight: 700; color: var(--coral); }
-  .recipe b { font-size: 15px; line-height: 1.4; }
-  .recipe .yen { font-weight: 900; color: var(--coral); }
-  .recipe:hover { background: #fff1c9; }
+  .recipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: clamp(14px, 1.6vw, 28px); }
+  .recipe { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+  .recipe img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; margin-bottom: 10px; transition: transform 0.3s; }
+  .recipe:hover img { transform: translateY(-3px); }
+  .recipe .tag { font-size: 11px; letter-spacing: 0.08em; font-weight: 700; color: var(--kraft); }
+  .recipe b { font-size: 16px; line-height: 1.4; }
+  .recipe .yen { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--accent); }
 
   /* これまでの貧乏メシ */
-  .meals { list-style: none; margin: 0; padding: 0; background: var(--paper); border-radius: 16px; overflow: hidden; }
-  .meals li {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--line);
-    font-size: 15px;
-  }
-  .meals li:last-child { border-bottom: 0; }
-  .meals .no { font-weight: 900; color: var(--coral); width: 2.2em; flex-shrink: 0; }
+  .meals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 10px; }
+  .meals li { display: flex; align-items: baseline; gap: 12px; padding: 12px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; font-size: 15px; }
+  .meals .no { font-family: var(--serif); font-weight: 700; color: var(--kraft); width: 2em; flex-shrink: 0; }
   .meals .name { flex: 1; min-width: 0; }
   .meals .yen { font-weight: 900; white-space: nowrap; }
-  .more { margin-top: 10px; text-align: center; }
-  .more button {
-    font: inherit;
-    font-weight: 700;
-    font-size: 14px;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 999px;
-    padding: 6px 18px;
-    cursor: pointer;
-  }
+  .more { margin-top: 18px; text-align: center; }
+  .more button { font: inherit; font-weight: 700; font-size: 14px; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 28px; cursor: pointer; }
+  .more button:hover { background: var(--ink); color: #fff; }
 
   /* フッター */
-  footer { background: var(--navy); color: #e8e8f0; margin-top: 24px; padding: 28px 0 40px; font-size: 13px; }
-  footer h2 { background: none; color: #fff; font-size: 16px; }
-  footer p { margin: 6px 0; }
-  footer .copy { margin-top: 18px; opacity: 0.7; }
+  footer { background: var(--navy); color: #e4e2de; margin-top: clamp(56px, 6vw, 96px); padding: 48px 0 56px; font-size: 13px; }
+  footer .wrap { columns: 2 340px; column-gap: 64px; }
+  footer h2 { font-family: var(--serif); color: #fff; font-size: 17px; margin: 0 0 6px; break-after: avoid; }
+  footer p { margin: 0 0 8px; }
+  footer p + h2 { margin-top: 20px; }
+  footer .copy { margin-top: 22px; opacity: 0.6; }
+
+
+  /* 商品写真 (楽天の商品画像) */
+  .card { position: relative; }
+  .card > .pics { order: -1; margin: 0 0 14px; display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+  .card > .pics.two { grid-template-columns: 1fr 1fr; }
+  .card .pics img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; padding: 14px; }
+  .card .pics.two img { padding: 8px; }
+
+
+  /* 一番上の貧乏レシピ (4つ・週替わり) */
+  .top-recipes { padding-top: 0; margin-bottom: clamp(40px, 5vw, 72px); }
+  .top-recipes .recipes { grid-template-columns: repeat(4, 1fr); }
+  .top-recipes .recipe:nth-child(n+5) { display: none; }
+  .week { display: inline-block; margin-right: 10px; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 12px; }
+  .week::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #fff; vertical-align: 1px; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+  /* タブレット・スマホ */
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 360px; grid-row: 1; }
+    .cats { grid-template-columns: repeat(2, 1fr); }
+    .head-sns { display: none; }
+  }
+  @media (max-width: 640px) {
+    .site-head .wrap { flex-wrap: wrap; gap: 4px 12px; padding-top: 8px; padding-bottom: 6px; min-height: 0; }
+    .gnav { flex-basis: 100%; margin: 0 -8px; }
+    .gnav a { padding: 4px 10px; font-size: 13px; }
+    .logo { font-size: 18px; }
+    .logo img { width: 34px; height: 34px; }
+    .cards, .recipes, .top-recipes .recipes { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card > * { margin-left: 12px; margin-right: 12px; }
+    .card h3 { font-size: 15px; }
+    .card p { font-size: 12.5px; }
+    .card .buy { font-size: 12px; }
+    .card .buy span { font-size: 11.5px; padding: 8px 6px; }
+    .chip { padding: 8px 12px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="pr-bar">当サイトはアフィリエイト広告（PR）を利用しています</div>
 
-<header class="hero">
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="images/kubio_chara.png" alt="" width="568" height="600">クビ男の台所</a>
+    <nav class="gnav" aria-label="メニュー">
+      <a href="#recipes">貧乏レシピ</a>
+      <a href="#tools">道具</a>
+      <a href="#foods">食材</a>
+      <a href="#seasonings">調味料</a>
+      <a href="#meals">これまでの貧乏メシ</a>
+    </nav>
+    <div class="head-sns">
+      <a href="https://www.instagram.com/kubiotoko_meshi/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@kubiotoko_meshi" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
   <div class="wrap">
     <div class="hero-text">
-      <span class="label">クビ男の貧乏メシ日記</span>
-      <h1>クビ男の<span>台所</span></h1>
+      <span class="eyebrow">KUBIO'S KITCHEN ─ クビ男の貧乏メシ日記</span>
+      <h1>クビ男の<em>台所</em></h1>
       <p class="lead">会社をクビになりました。<br>1食100円以内で、なんとか生きています。<br>ここでは動画で使っている道具や食材を紹介します。</p>
+      <div class="cta">
+        <a class="btn" href="#recipes">今週のレシピを見る</a>
+        <a class="btn ghost" href="#tools">道具を見る</a>
+      </div>
       <div class="sns">
         <a href="https://www.instagram.com/kubiotoko_meshi/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.tiktok.com/@kubiotoko_meshi" target="_blank" rel="noopener">TikTok</a>
         <a href="#" target="_blank" rel="noopener" data-todo="YouTubeのチャンネルURL">YouTube</a>
       </div>
     </div>
-    <img src="images/kubio_chara.png" alt="クビ男のイラスト" width="568" height="600">
+    <div class="hero-visual">
+      <img src="images/kubio_chara.png" alt="クビ男のイラスト" width="568" height="600">
+      <span class="chip c1">ごはん1食<b>30円</b></span>
+      <span class="chip c2">1食の予算<b>100円以内</b></span>
+    </div>
   </div>
-</header>
+</div>
 
 <main class="wrap">
-
-  <section id="tools">
-    <h2>クビ男の道具</h2>
-    <p class="note">毎日使っている道具に近いものを選びました。安くても長く使えるものだけ。<br>動画は、インスタのストーリーズで紹介しているものです。</p>
-    <div class="cards">
-      <div class="card"><span class="tag">調理器具</span><h3>小さいフライパン</h3><div class="clip"><video src="videos/frypan.mp4" poster="videos/frypan.jpg" controls playsinline preload="none" aria-label="小さいフライパンの紹介動画"></video></div><p>玉子焼きから焼き魚まで、ほぼ毎回これ一つです。軽いと、毎日の片づけも少しだけ楽になります。</p><p class="used">動画では：カニ玉丼、もやし炒め、たまごピーマン炒め など</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkai%2F000dw5629%2F" target="_blank" rel="nofollow sponsored noopener">貝印 軽いフライパン 20cm<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調理器具</span><h3>片手鍋</h3><div class="clip"><video src="videos/pot.mp4" poster="videos/pot.jpg" controls playsinline preload="none" aria-label="片手鍋の紹介動画"></video></div><p>麺をゆでる、味噌汁を作る。一人暮らしはこれで足ります。ガラスのふたなら、ふきこぼれも見張れます。</p><p class="used">動画では：月見うどん、きのこクリームうどん、味噌汁 など</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Flivingplaza%2F10006509%2F" target="_blank" rel="nofollow sponsored noopener">カクセー ステンレス片手鍋 16cm ガラス蓋付<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調理器具</span><h3>包丁とまな板</h3><div class="clip two"><video src="videos/knife.mp4" poster="videos/knife.jpg" controls playsinline preload="none" aria-label="包丁とまな板の紹介動画"></video><video src="videos/board.mp4" poster="videos/board.jpg" controls playsinline preload="none" aria-label="包丁とまな板の紹介動画"></video></div><p>見切り品の野菜も、切ればちゃんとおかずになります。よく切れる包丁は、結局いちばん節約になります。</p><p class="used">動画では：ピーマン、しめじ、ニラ、たくあん を切るところ</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fnagomi-ec%2Frl-st%2F" target="_blank" rel="nofollow sponsored noopener">Riverline 三徳包丁 16.5cm<span>楽天市場で見る（PR）</span></a><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Faurora77%2Fmanaita%2F" target="_blank" rel="nofollow sponsored noopener">抗菌まな板（食洗機対応）<span>楽天市場で見る（PR）</span></a></div>
-<!-- items:tools -->
-      <div class="card"><span class="tag">調理器具</span><h3>菜箸</h3><img class="pic" src="images/items/saibashi.jpg" alt="菜箸を使った料理" width="540" height="540" loading="lazy"><p>炒めるのも、盛りつけるのも菜箸です。竹のものは軽くて、手になじみます。</p><p class="used">動画では：チャーハン、もやし炒め など</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkurashino%2F145211%2F" target="_blank" rel="nofollow sponsored noopener">酒井産業 竹の菜箸 33cm 3膳セット<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調理器具</span><h3>お玉</h3><img class="pic" src="images/items/otama.jpg" alt="お玉を使った料理" width="540" height="540" loading="lazy"><p>カレーも味噌汁も、すくうのはこれ一本。安いステンレスで十分です。</p><p class="used">動画では：野菜カレー</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkeyuca%2F3501261%2F" target="_blank" rel="nofollow sponsored noopener">ケユカ ステンレスレードル<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調理器具</span><h3>フライ返し</h3><img class="pic" src="images/items/turner.jpg" alt="フライ返しを使った料理" width="540" height="540" loading="lazy"><p>豆腐ステーキやつくねを返すときに。薄いほうが、崩さずに返せます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fthinkrich%2Fsk02921%2F" target="_blank" rel="nofollow sponsored noopener">貝印 SELECT100 ターナー<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調理器具</span><h3>ボウルとザル</h3><img class="pic" src="images/items/bowl.jpg" alt="ボウルとザルを使った料理" width="540" height="540" loading="lazy"><p>麺の湯切り、野菜を洗う、混ぜる。セットで持っておくと困りません。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkai%2Fss0032%2F" target="_blank" rel="nofollow sponsored noopener">貝印 ステンレス ボウル・ザル 6点セット<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調理器具</span><h3>キッチンばさみ</h3><img class="pic" src="images/items/hasami.jpg" alt="キッチンばさみを使った料理" width="540" height="540" loading="lazy"><p>海苔もネギも、まな板を出さずに切れます。洗い物が一つ減ります。</p><p class="used">動画では：海苔パスタ（海苔を切るところ）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkai%2F000dh3005%2F" target="_blank" rel="nofollow sponsored noopener">貝印 SELECT100 キッチンばさみ<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調理器具</span><h3>ピーラー</h3><img class="pic" src="images/items/peeler.jpg" alt="ピーラーを使った料理" width="540" height="540" loading="lazy"><p>ニンジンやジャガイモの皮むきに。包丁より、むく皮が薄くてすみます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkai%2F000dh3000%2F" target="_blank" rel="nofollow sponsored noopener">貝印 SELECT100 T型ピーラー<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調理器具</span><h3>保存容器</h3><img class="pic" src="images/items/youki.jpg" alt="保存容器を使った料理" width="540" height="540" loading="lazy"><p>多めに炊いたごはんや、残ったおかずを小分けに。レンジでそのまま温められます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkeyuca%2Fs3300977%2F" target="_blank" rel="nofollow sponsored noopener">ケユカ フタごとレンジパック 4個セット<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">食器</span><h3>どんぶり</h3><img class="pic" src="images/items/donburi.jpg" alt="どんぶりを使った料理" width="540" height="540" loading="lazy"><p>丼ものは、器がそれっぽいだけで少し豪華に見えます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Flongisland%2Fdon%2F" target="_blank" rel="nofollow sponsored noopener">多用どんぶり（色・柄が選べる）<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">家電</span><h3>3合の炊飯器</h3><img class="pic" src="images/items/suihanki.jpg" alt="3合の炊飯器を使った料理" width="540" height="540" loading="lazy"><p>一人暮らしなら3合で足ります。ごはんが炊けていれば、だいたい何とかなります。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fshopworld%2F143916-143917%2F" target="_blank" rel="nofollow sponsored noopener">象印 マイコン炊飯器 極め炊き 3合<span>楽天市場で見る（PR）</span></a></div>
-    </div>
-  </section>
-
-  <section id="foods">
-    <h2>いつもの食材</h2>
-    <p class="note">ごはん1食30円。安い食材でどこまでいけるか試しています。</p>
-    <div class="cards">
-      <div class="card"><span class="tag">食材</span><h3>お米</h3><div class="clip"><video src="videos/rice.mp4" poster="videos/rice.jpg" controls playsinline preload="none" aria-label="お米の紹介動画"></video></div><p>1食分（75g）でだいたい30円。貧乏メシの主役です。無洗米なら、水も手間も少しだけ節約できます。</p><p class="used">動画では：ほぼ全部の定食・丼</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fokaman%2F10000003%2F" target="_blank" rel="nofollow sponsored noopener">岡山県産 コシヒカリ 無洗米 5kg<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">食材</span><h3>パスタ</h3><div class="clip"><video src="videos/pasta.mp4" poster="videos/pasta.jpg" controls playsinline preload="none" aria-label="パスタの紹介動画"></video></div><p>1食28円。ナポリタンにもスンドゥブ風にもなります。1kgあれば、しばらく食いつなげます。</p><p class="used">動画では：海苔パスタ（39円）、挽肉ピーマンナポリタン、スンドゥブ風パスタ</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4902110264388%2F" target="_blank" rel="nofollow sponsored noopener">マ・マー スパゲティ 1.6mm 1kg<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">食材</span><h3>味噌汁の素</h3><div class="clip"><video src="videos/miso.mp4" poster="videos/miso.jpg" controls playsinline preload="none" aria-label="味噌汁の素の紹介動画"></video></div><p>これがあるだけで定食っぽくなります。動画では1杯11円の安いものを使っていますが、まとめ買いならこちらも。</p><p class="used">動画では：ほぼ全部の定食</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkk1206%2Fsyoku00221%2F" target="_blank" rel="nofollow sponsored noopener">永谷園 あさげ 業務用 30食<span>楽天市場で見る（PR）</span></a></div>
-<!-- items:foods -->
-      <div class="card"><span class="tag">食材</span><h3>乾燥わかめ</h3><img class="pic" src="images/items/wakame.jpg" alt="乾燥わかめを使った料理" width="540" height="540" loading="lazy"><p>ひとつまみで、ラーメンも味噌汁も具だくさんに見えます。日持ちするのも助かります。</p><p class="used">動画では：醤油ラーメン、月見うどん</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsegawahonten%2F04935006%2F" target="_blank" rel="nofollow sponsored noopener">カットわかめ 業務用 200g<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">食材</span><h3>片栗粉</h3><img class="pic" src="images/items/katakuri.jpg" alt="片栗粉を使った料理" width="540" height="540" loading="lazy"><p>あんかけのとろみや、つくねのつなぎに。少しあると料理の幅が広がります。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Ftabemon-dikara%2F660%2F" target="_blank" rel="nofollow sponsored noopener">北海道産 片栗粉 1kg<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">食材</span><h3>味付け海苔</h3><img class="pic" src="images/items/nori.jpg" alt="味付け海苔を使った料理" width="540" height="540" loading="lazy"><p>パスタにのせても、おにぎりに巻いても。訳ありなら、たっぷり入って安いです。</p><p class="used">動画では：海苔パスタ（39円）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkomanori%2Fcompass1631340650%2F" target="_blank" rel="nofollow sponsored noopener">訳あり 有明産 味付海苔 8切160枚<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">食材</span><h3>かつお節パック</h3><img class="pic" src="images/items/katsuobushi.jpg" alt="かつお節パックを使った料理" width="540" height="540" loading="lazy"><p>うどんや冷奴に一袋かけるだけで、ちゃんとした味になります。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fgoodys%2Fkezuribusi%2F" target="_blank" rel="nofollow sponsored noopener">はごろも かつおパック 3g×20袋<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">食材</span><h3>乾麺のうどん</h3><img class="pic" src="images/items/udon.jpg" alt="乾麺のうどんを使った料理" width="540" height="540" loading="lazy"><p>乾麺なら買い置きができます。月見にしても、焼きうどんにしても。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkitakuranohatake%2Ffw-jikonaudon-5%2F" target="_blank" rel="nofollow sponsored noopener">北海道産小麦 乾麺うどん<span>楽天市場で見る（PR）</span></a></div>
-    </div>
-  </section>
-
-  <section id="seasonings">
-    <h2>頼れる調味料</h2>
-    <p class="note">少しで味が決まるものは、結局いちばん安上がりです。</p>
-    <div class="cards">
-      <div class="card"><span class="tag">調味料</span><h3>めんつゆ</h3><div class="clip"><video src="videos/mentsuyu.mp4" poster="videos/mentsuyu.jpg" controls playsinline preload="none" aria-label="めんつゆの紹介動画"></video></div><p>うどん、丼もの、煮物まで。迷ったらこれです。2倍濃縮の1Lなら、しばらく味に困りません。</p><p class="used">動画では：月見うどん、カニ玉丼 など</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe339049h%2F" target="_blank" rel="nofollow sponsored noopener">ミツカン 追いがつおつゆ 2倍 1L<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調味料</span><h3>鶏ガラスープの素</h3><div class="clip"><video src="videos/gara.mp4" poster="videos/gara.jpg" controls playsinline preload="none" aria-label="鶏ガラスープの素の紹介動画"></video></div><p>チャーハンもスープも、肉なしで肉っぽい味に。肉が買えない日の味方です。</p><p class="used">動画では：チャーハン定食、もやしナムル（予定）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fjetprice%2Fx20561%2F" target="_blank" rel="nofollow sponsored noopener">味の素 丸鶏がらスープ 瓶 55g<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調味料</span><h3>カレールー</h3><div class="clip"><video src="videos/curry.mp4" poster="videos/curry.jpg" controls playsinline preload="none" aria-label="カレールーの紹介動画"></video></div><p>1かけ18円。野菜だけでもカレーは裏切りません。</p><p class="used">動画では：野菜カレー（95円）、カレーそば（58円）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsukiyo%2F4902402853887%2F" target="_blank" rel="nofollow sponsored noopener">ハウス バーモントカレー 中辛 230g<span>楽天市場で見る（PR）</span></a></div>
-<!-- items:seasonings -->
-      <div class="card"><span class="tag">調味料</span><h3>マヨネーズ</h3><img class="pic" src="images/items/mayo.jpg" alt="マヨネーズを使った料理" width="540" height="540" loading="lazy"><p>めんつゆと合わせると、和風パスタはだいたいいけます。</p><p class="used">動画では：海苔パスタ</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe350358h%2F" target="_blank" rel="nofollow sponsored noopener">キユーピー マヨネーズ 450g<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調味料</span><h3>しょうゆ</h3><img class="pic" src="images/items/shoyu.jpg" alt="しょうゆを使った料理" width="540" height="540" loading="lazy"><p>結局いちばん使う調味料です。迷ったらこれをかけています。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4901515111150%2F" target="_blank" rel="nofollow sponsored noopener">キッコーマン しょうゆ 1L<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調味料</span><h3>オイスターソース</h3><img class="pic" src="images/items/oyster.jpg" alt="オイスターソースを使った料理" width="540" height="540" loading="lazy"><p>少し足すだけで、味がぐっと締まります。中華っぽくしたい日に。</p><p class="used">動画では：海苔パスタ（隠し味）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe236746h%2F" target="_blank" rel="nofollow sponsored noopener">李錦記 オイスターソース 255g<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調味料</span><h3>いりごま</h3><img class="pic" src="images/items/goma.jpg" alt="いりごまを使った料理" width="540" height="540" loading="lazy"><p>最後にふるだけで、それっぽく見えます。業務用なら長く持ちます。</p><p class="used">動画では：焼きつくね丼</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4901458200140%2F" target="_blank" rel="nofollow sponsored noopener">かどや いりごま 白 業務用 1kg<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調味料</span><h3>顆粒だし</h3><img class="pic" src="images/items/dashi.jpg" alt="顆粒だしを使った料理" width="540" height="540" loading="lazy"><p>味噌汁もうどんのつゆも、これがあれば一から作れます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4901001084159%2F" target="_blank" rel="nofollow sponsored noopener">味の素 ほんだし 箱（60g×2袋）<span>楽天市場で見る（PR）</span></a></div>
-      <div class="card"><span class="tag">調味料</span><h3>中華だし</h3><img class="pic" src="images/items/shantan.jpg" alt="中華だしを使った料理" width="540" height="540" loading="lazy"><p>チャーハンやスープに。肉がなくても、肉っぽいコクが出ます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe398743h%2F" target="_blank" rel="nofollow sponsored noopener">創味シャンタン デラックス 250g<span>楽天市場で見る（PR）</span></a></div>
-    </div>
-    <p class="pick-note">※商品は楽天市場で探した、動画で使っているものに近いものです（同じものとは限りません）。値段や在庫は変わることがあるので、リンク先でご確認ください。</p>
-  </section>
-
-  <section id="recipes">
-    <h2>レシピ</h2>
-    <p class="note">動画で作った料理の、材料と値段・作り方です。</p>
+  <section id="recipes" class="top-recipes">
+    <div class="sec-head"><div><span class="en">THIS WEEK'S RECIPES</span><h2>クビ男の貧乏レシピ</h2></div><p class="note"><span class="week" id="week-label">今週のレシピ</span>動画で作った料理の、材料と値段・作り方です。毎週月曜に入れ替えています。</p></div>
     <div class="recipes">
       <a class="recipe" href="recipes/tsukune.html"><img src="images/recipes/tsukune.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">限界飯｜第32回</span><b>焼きつくね丼</b><span class="yen">45円</span></a>
       <a class="recipe" href="recipes/kinoko.html"><img src="images/recipes/kinoko.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜第31回</span><b>きのこクリームうどんセット</b><span class="yen">79円</span></a>
@@ -272,9 +258,68 @@
     </div>
   </section>
 
+
+  <nav class="cats" aria-label="カテゴリ">
+    <a class="cat" href="#tools"><img src="https://images.unsplash.com/photo-1624031000828-dba1b7a3e4ce?w=900&amp;h=675&amp;fit=crop&amp;auto=format&amp;q=75" alt="フライパン" loading="lazy"><span><small>TOOLS</small><b>道具</b><i data-count="tools"></i></span></a>
+    <a class="cat" href="#foods"><img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?w=900&amp;h=675&amp;fit=crop&amp;auto=format&amp;q=75" alt="色とりどりの野菜" loading="lazy"><span><small>FOODS</small><b>食材</b><i data-count="foods"></i></span></a>
+    <a class="cat" href="#seasonings"><img src="https://images.unsplash.com/photo-1611256244911-9a376830a6b0?w=900&amp;h=675&amp;fit=crop&amp;auto=format&amp;q=75" alt="調味料の瓶" loading="lazy"><span><small>SEASONINGS</small><b>調味料</b><i data-count="seasonings"></i></span></a>
+    <a class="cat" href="#recipes"><img src="https://images.unsplash.com/photo-1720694025145-6f05b62fa334?w=900&amp;h=675&amp;fit=crop&amp;auto=format&amp;q=75" alt="台所のレシピ本" loading="lazy"><span><small>RECIPES</small><b>レシピ</b><i data-count="recipes"></i></span></a>
+  </nav>
+
+  <section id="tools">
+    <div class="sec-head"><div><span class="en">TOOLS</span><h2>クビ男の道具</h2></div><p class="note">毎日使っている道具に近いものを選びました。安くても長く使えるものだけ。<br>※このサイトはPR案件を含みます。</p></div>
+    <div class="cards">
+      <div class="card"><span class="tag">調理器具</span><h3>小さいフライパン</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/kai/cabinet/bc/goods_2/thumb/000dw5630_r.jpg?_ex=500x500" alt="貝印 軽いフライパン 20cm" loading="lazy" referrerpolicy="no-referrer"></div><p>玉子焼きから焼き魚まで、ほぼ毎回これ一つです。軽いと、毎日の片づけも少しだけ楽になります。</p><p class="used">動画では：カニ玉丼、もやし炒め、たまごピーマン炒め など</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkai%2F000dw5629%2F" target="_blank" rel="nofollow sponsored noopener">貝印 軽いフライパン 20cm<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調理器具</span><h3>片手鍋</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/livingplaza/cabinet/04576816/imgrc0134853672.jpg?_ex=500x500" alt="カクセー ステンレス片手鍋 16cm ガラス蓋付" loading="lazy" referrerpolicy="no-referrer"></div><p>麺をゆでる、味噌汁を作る。一人暮らしはこれで足ります。ガラスのふたなら、ふきこぼれも見張れます。</p><p class="used">動画では：月見うどん、きのこクリームうどん、味噌汁 など</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Flivingplaza%2F10006509%2F" target="_blank" rel="nofollow sponsored noopener">カクセー ステンレス片手鍋 16cm ガラス蓋付<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調理器具</span><h3>包丁とまな板</h3><div class="pics two"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/nagomi-ec/cabinet/sale_main/ss/rl-st_p20.jpg?_ex=500x500" alt="Riverline 三徳包丁 16.5cm" loading="lazy" referrerpolicy="no-referrer"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/aurora77/cabinet/08760150/08770357/manaita-top.jpg?_ex=500x500" alt="抗菌まな板（食洗機対応）" loading="lazy" referrerpolicy="no-referrer"></div><p>見切り品の野菜も、切ればちゃんとおかずになります。よく切れる包丁は、結局いちばん節約になります。</p><p class="used">動画では：ピーマン、しめじ、ニラ、たくあん を切るところ</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fnagomi-ec%2Frl-st%2F" target="_blank" rel="nofollow sponsored noopener">Riverline 三徳包丁 16.5cm<span>商品を見る</span></a><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Faurora77%2Fmanaita%2F" target="_blank" rel="nofollow sponsored noopener">抗菌まな板（食洗機対応）<span>商品を見る</span></a></div>
+<!-- items:tools -->
+      <div class="card"><span class="tag">調理器具</span><h3>菜箸</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/kurashino/cabinet/raku2/145211_top.jpg?_ex=500x500" alt="酒井産業 竹の菜箸 33cm 3膳セット" loading="lazy" referrerpolicy="no-referrer"></div><p>炒めるのも、盛りつけるのも菜箸です。竹のものは軽くて、手になじみます。</p><p class="used">動画では：チャーハン、もやし炒め など</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkurashino%2F145211%2F" target="_blank" rel="nofollow sponsored noopener">酒井産業 竹の菜箸 33cm 3膳セット<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調理器具</span><h3>お玉</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/keyuca/cabinet/31/3501261.jpg?_ex=500x500" alt="ケユカ ステンレスレードル" loading="lazy" referrerpolicy="no-referrer"></div><p>カレーも味噌汁も、すくうのはこれ一本。安いステンレスで十分です。</p><p class="used">動画では：野菜カレー</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkeyuca%2F3501261%2F" target="_blank" rel="nofollow sponsored noopener">ケユカ ステンレスレードル<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調理器具</span><h3>フライ返し</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/thinkrich/cabinet/sale2_muryou_02/s02921.jpg?_ex=500x500" alt="貝印 SELECT100 ターナー" loading="lazy" referrerpolicy="no-referrer"></div><p>豆腐ステーキやつくねを返すときに。薄いほうが、崩さずに返せます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fthinkrich%2Fsk02921%2F" target="_blank" rel="nofollow sponsored noopener">貝印 SELECT100 ターナー<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調理器具</span><h3>ボウルとザル</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/kai/cabinet/bc/goods_2/thumb/ss0032_logo.jpg?_ex=500x500" alt="貝印 ステンレス ボウル・ザル 6点セット" loading="lazy" referrerpolicy="no-referrer"></div><p>麺の湯切り、野菜を洗う、混ぜる。セットで持っておくと困りません。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkai%2Fss0032%2F" target="_blank" rel="nofollow sponsored noopener">貝印 ステンレス ボウル・ザル 6点セット<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調理器具</span><h3>キッチンばさみ</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/kai/cabinet/bc/goods_2/thumb/000dh3005_logo.jpg?_ex=500x500" alt="貝印 SELECT100 キッチンばさみ" loading="lazy" referrerpolicy="no-referrer"></div><p>海苔もネギも、まな板を出さずに切れます。洗い物が一つ減ります。</p><p class="used">動画では：海苔パスタ（海苔を切るところ）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkai%2F000dh3005%2F" target="_blank" rel="nofollow sponsored noopener">貝印 SELECT100 キッチンばさみ<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調理器具</span><h3>ピーラー</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/kai/cabinet/bc/thumb/imgrc0127799030.jpg?_ex=500x500" alt="貝印 SELECT100 T型ピーラー" loading="lazy" referrerpolicy="no-referrer"></div><p>ニンジンやジャガイモの皮むきに。包丁より、むく皮が薄くてすみます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkai%2F000dh3000%2F" target="_blank" rel="nofollow sponsored noopener">貝印 SELECT100 T型ピーラー<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調理器具</span><h3>保存容器</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/keyuca/cabinet/test/11162732/imgrc0113173108.jpg?_ex=500x500" alt="ケユカ フタごとレンジパック 4個セット" loading="lazy" referrerpolicy="no-referrer"></div><p>多めに炊いたごはんや、残ったおかずを小分けに。レンジでそのまま温められます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkeyuca%2Fs3300977%2F" target="_blank" rel="nofollow sponsored noopener">ケユカ フタごとレンジパック 4個セット<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">食器</span><h3>どんぶり</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/longisland/cabinet/bowl/don-1.jpg?_ex=500x500" alt="多用どんぶり（色・柄が選べる）" loading="lazy" referrerpolicy="no-referrer"></div><p>丼ものは、器がそれっぽいだけで少し豪華に見えます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Flongisland%2Fdon%2F" target="_blank" rel="nofollow sponsored noopener">多用どんぶり（色・柄が選べる）<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">家電</span><h3>3合の炊飯器</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/shopworld/cabinet/12445509/12445512/143916-143917_m.jpg?_ex=500x500" alt="象印 マイコン炊飯器 極め炊き 3合" loading="lazy" referrerpolicy="no-referrer"></div><p>一人暮らしなら3合で足ります。ごはんが炊けていれば、だいたい何とかなります。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fshopworld%2F143916-143917%2F" target="_blank" rel="nofollow sponsored noopener">象印 マイコン炊飯器 極め炊き 3合<span>商品を見る</span></a></div>
+    </div>
+  </section>
+
+  <section id="foods">
+    <div class="sec-head"><div><span class="en">FOODS</span><h2>いつもの食材</h2></div><p class="note">ごはん1食30円。安い食材でどこまでいけるか試しています。</p></div>
+    <div class="cards">
+      <div class="card"><span class="tag">食材</span><h3>お米</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/okaman/cabinet/additional/musen/11110462/imgrc0099704943.jpg?_ex=500x500" alt="岡山県産 コシヒカリ 無洗米 5kg" loading="lazy" referrerpolicy="no-referrer"></div><p>1食分（75g）でだいたい30円。貧乏メシの主役です。無洗米なら、水も手間も少しだけ節約できます。</p><p class="used">動画では：ほぼ全部の定食・丼</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fokaman%2F10000003%2F" target="_blank" rel="nofollow sponsored noopener">岡山県産 コシヒカリ 無洗米 5kg<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">食材</span><h3>パスタ</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/388/4902110264388.jpg?_ex=500x500" alt="マ・マー スパゲティ 1.6mm 1kg" loading="lazy" referrerpolicy="no-referrer"></div><p>1食28円。ナポリタンにもスンドゥブ風にもなります。1kgあれば、しばらく食いつなげます。</p><p class="used">動画では：海苔パスタ（39円）、挽肉ピーマンナポリタン、スンドゥブ風パスタ</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4902110264388%2F" target="_blank" rel="nofollow sponsored noopener">マ・マー スパゲティ 1.6mm 1kg<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">食材</span><h3>味噌汁の素</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/kk1206/cabinet/08957518/imgrc0092263487.jpg?_ex=500x500" alt="永谷園 あさげ 業務用 30食" loading="lazy" referrerpolicy="no-referrer"></div><p>これがあるだけで定食っぽくなります。動画では1杯11円の安いものを使っていますが、まとめ買いならこちらも。</p><p class="used">動画では：ほぼ全部の定食</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkk1206%2Fsyoku00221%2F" target="_blank" rel="nofollow sponsored noopener">永谷園 あさげ 業務用 30食<span>商品を見る</span></a></div>
+<!-- items:foods -->
+      <div class="card"><span class="tag">食材</span><h3>乾燥わかめ</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/segawahonten/cabinet/04935006_01.jpg?_ex=500x500" alt="カットわかめ 業務用 200g" loading="lazy" referrerpolicy="no-referrer"></div><p>ひとつまみで、ラーメンも味噌汁も具だくさんに見えます。日持ちするのも助かります。</p><p class="used">動画では：醤油ラーメン、月見うどん</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fsegawahonten%2F04935006%2F" target="_blank" rel="nofollow sponsored noopener">カットわかめ 業務用 200g<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">食材</span><h3>片栗粉</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/tabemon-dikara/cabinet/11399425/mi168.jpg?_ex=500x500" alt="北海道産 片栗粉 1kg" loading="lazy" referrerpolicy="no-referrer"></div><p>あんかけのとろみや、つくねのつなぎに。少しあると料理の幅が広がります。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Ftabemon-dikara%2F660%2F" target="_blank" rel="nofollow sponsored noopener">北海道産 片栗粉 1kg<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">食材</span><h3>味付け海苔</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/komanori/cabinet/compass1738457242.gif?_ex=500x500" alt="訳あり 有明産 味付海苔 8切160枚" loading="lazy" referrerpolicy="no-referrer"></div><p>パスタにのせても、おにぎりに巻いても。訳ありなら、たっぷり入って安いです。</p><p class="used">動画では：海苔パスタ（39円）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkomanori%2Fcompass1631340650%2F" target="_blank" rel="nofollow sponsored noopener">訳あり 有明産 味付海苔 8切160枚<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">食材</span><h3>かつお節パック</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/goodys/cabinet/compass1779156784.jpg?_ex=500x500" alt="はごろも かつおパック 3g×20袋" loading="lazy" referrerpolicy="no-referrer"></div><p>うどんや冷奴に一袋かけるだけで、ちゃんとした味になります。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fgoodys%2Fkezuribusi%2F" target="_blank" rel="nofollow sponsored noopener">はごろも かつおパック 3g×20袋<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">食材</span><h3>乾麺のうどん</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/kitakuranohatake/cabinet/06344197/06544925/imgrc0099935055.jpg?_ex=500x500" alt="北海道産小麦 乾麺うどん" loading="lazy" referrerpolicy="no-referrer"></div><p>乾麺なら買い置きができます。月見にしても、焼きうどんにしても。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fkitakuranohatake%2Ffw-jikonaudon-5%2F" target="_blank" rel="nofollow sponsored noopener">北海道産小麦 乾麺うどん<span>商品を見る</span></a></div>
+    </div>
+  </section>
+
+  <section id="seasonings">
+    <div class="sec-head"><div><span class="en">SEASONINGS</span><h2>頼れる調味料</h2></div><p class="note">少しで味が決まるものは、結局いちばん安上がりです。</p></div>
+    <div class="cards">
+      <div class="card"><span class="tag">調味料</span><h3>めんつゆ</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/621/4902106647621.jpg?_ex=500x500" alt="ミツカン 追いがつおつゆ 2倍 1L" loading="lazy" referrerpolicy="no-referrer"></div><p>うどん、丼もの、煮物まで。迷ったらこれです。2倍濃縮の1Lなら、しばらく味に困りません。</p><p class="used">動画では：月見うどん、カニ玉丼 など</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe339049h%2F" target="_blank" rel="nofollow sponsored noopener">ミツカン 追いがつおつゆ 2倍 1L<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調味料</span><h3>鶏ガラスープの素</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/jetprice/cabinet/103/674630.jpg?_ex=500x500" alt="味の素 丸鶏がらスープ 瓶 55g" loading="lazy" referrerpolicy="no-referrer"></div><p>チャーハンもスープも、肉なしで肉っぽい味に。肉が買えない日の味方です。</p><p class="used">動画では：チャーハン定食、もやしナムル（予定）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fjetprice%2Fx20561%2F" target="_blank" rel="nofollow sponsored noopener">味の素 丸鶏がらスープ 瓶 55g<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調味料</span><h3>カレールー</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/matsukiyo/cabinet/i0012/4902402853887_1.jpg?_ex=500x500" alt="ハウス バーモントカレー 中辛 230g" loading="lazy" referrerpolicy="no-referrer"></div><p>1かけ18円。野菜だけでもカレーは裏切りません。</p><p class="used">動画では：野菜カレー（95円）、カレーそば（58円）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Fmatsukiyo%2F4902402853887%2F" target="_blank" rel="nofollow sponsored noopener">ハウス バーモントカレー 中辛 230g<span>商品を見る</span></a></div>
+<!-- items:seasonings -->
+      <div class="card"><span class="tag">調味料</span><h3>マヨネーズ</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/072/4901577042072.jpg?_ex=500x500" alt="キユーピー マヨネーズ 450g" loading="lazy" referrerpolicy="no-referrer"></div><p>めんつゆと合わせると、和風パスタはだいたいいけます。</p><p class="used">動画では：海苔パスタ</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe350358h%2F" target="_blank" rel="nofollow sponsored noopener">キユーピー マヨネーズ 450g<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調味料</span><h3>しょうゆ</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/150/4901515111150.jpg?_ex=500x500" alt="キッコーマン しょうゆ 1L" loading="lazy" referrerpolicy="no-referrer"></div><p>結局いちばん使う調味料です。迷ったらこれをかけています。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4901515111150%2F" target="_blank" rel="nofollow sponsored noopener">キッコーマン しょうゆ 1L<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調味料</span><h3>オイスターソース</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/218/78895130218.jpg?_ex=500x500" alt="李錦記 オイスターソース 255g" loading="lazy" referrerpolicy="no-referrer"></div><p>少し足すだけで、味がぐっと締まります。中華っぽくしたい日に。</p><p class="used">動画では：海苔パスタ（隠し味）</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe236746h%2F" target="_blank" rel="nofollow sponsored noopener">李錦記 オイスターソース 255g<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調味料</span><h3>いりごま</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/140/4901458200140.jpg?_ex=500x500" alt="かどや いりごま 白 業務用 1kg" loading="lazy" referrerpolicy="no-referrer"></div><p>最後にふるだけで、それっぽく見えます。業務用なら長く持ちます。</p><p class="used">動画では：焼きつくね丼</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4901458200140%2F" target="_blank" rel="nofollow sponsored noopener">かどや いりごま 白 業務用 1kg<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調味料</span><h3>顆粒だし</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/159/4901001084159.jpg?_ex=500x500" alt="味の素 ほんだし 箱（60g×2袋）" loading="lazy" referrerpolicy="no-referrer"></div><p>味噌汁もうどんのつゆも、これがあれば一から作れます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2F4901001084159%2F" target="_blank" rel="nofollow sponsored noopener">味の素 ほんだし 箱（60g×2袋）<span>商品を見る</span></a></div>
+      <div class="card"><span class="tag">調味料</span><h3>中華だし</h3><div class="pics"><img class="prod" src="https://thumbnail.image.rakuten.co.jp/@0_mall/rakuten24/cabinet/363/4973918157363.jpg?_ex=500x500" alt="創味シャンタン デラックス 250g" loading="lazy" referrerpolicy="no-referrer"></div><p>チャーハンやスープに。肉がなくても、肉っぽいコクが出ます。</p><a class="buy" href="https://af.moshimo.com/af/c/click?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616&amp;url=https%3A%2F%2Fitem.rakuten.co.jp%2Frakuten24%2Fe398743h%2F" target="_blank" rel="nofollow sponsored noopener">創味シャンタン デラックス 250g<span>商品を見る</span></a></div>
+    </div>
+    <p class="pick-note">※商品は楽天市場で探した、動画で使っているものに近いものです（同じものとは限りません）。値段や在庫は変わることがあるので、リンク先でご確認ください。</p>
+  </section>
+
+
   <section id="meals">
-    <h2>これまでの貧乏メシ</h2>
-    <p class="note">動画で作った料理と、1食の値段です。</p>
+    <div class="sec-head"><div><span class="en">ARCHIVE</span><h2>これまでの貧乏メシ</h2></div><p class="note">動画で作った料理と、1食の値段です。</p></div>
     <ul class="meals" id="meal-list"></ul>
     <div class="more"><button type="button" id="more-btn">すべて見る</button></div>
   </section>
@@ -290,6 +335,7 @@
     <p>当サイトは、Amazon・楽天市場・Yahoo!ショッピングなどのアフィリエイトプログラムを利用しています。紹介している商品のリンクから購入されると、運営者に報酬が入ることがあります。</p>
     <p>アフィリエイトの仕組みのため、提携先がクッキーを使うことがあります。クッキーは、ブラウザの設定でオフにできます。</p>
     <img class="imp" src="https://i.moshimo.com/af/i/impression?a_id=5917070&amp;p_id=54&amp;pc_id=54&amp;pl_id=616" width="1" height="1" alt="" loading="lazy">
+    <p>カテゴリの写真：Unsplash</p>
     <p class="copy">© クビ男の台所</p>
   </div>
 </footer>
@@ -345,6 +391,43 @@
   }
   btn.addEventListener("click", () => render(true));
   render(false);
+
+
+  // 貧乏レシピ: 毎週月曜に4つを入れ替える。並びはHTMLの順番。新しいレシピはHTMLに足すだけ
+  (() => {
+    const box = document.querySelector("#recipes .recipes");
+    const all = [...box.querySelectorAll(".recipe")];
+    const SHOW = 4;
+    const now = new Date();
+    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+    const BASE = new Date(2026, 10, 30); // 2026-11-30 (月) を0週目とする
+    const week = Math.round((monday - BASE) / (7 * 24 * 3600 * 1000));
+    if (all.length > SHOW) {
+      const start = (((week * SHOW) % all.length) + all.length) % all.length;
+      for (let i = 0; i < all.length; i++) box.appendChild(all[(start + i) % all.length]);
+    }
+    const wd = "日月火水木金土";
+    document.getElementById("week-label").textContent =
+      `今週のレシピ ${monday.getMonth() + 1}/${monday.getDate()}（${wd[monday.getDay()]}）更新`;
+  })();
+
+  // 動画の後ろに、ぼかしたポスターを敷く
+  document.querySelectorAll(".card .clip").forEach((c) => {
+    const v = c.querySelector("video");
+    if (!v || !v.poster) return;
+    const bg = document.createElement("div");
+    bg.className = "bg";
+    bg.style.backgroundImage = `url("${v.getAttribute("poster")}")`;
+    c.prepend(bg);
+  });
+  // カテゴリの件数
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const id = el.dataset.count;
+    const n = id === "recipes"
+      ? document.querySelectorAll("#recipes .recipe").length
+      : document.querySelectorAll(`#${id} .card`).length;
+    el.textContent = id === "recipes" ? `今週${Math.min(4, n)}品` : `${n}点`;
+  });
 </script>
 </body>
 </html>
