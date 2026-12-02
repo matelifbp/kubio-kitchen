@@ -247,8 +247,12 @@
 
 <main class="wrap">
   <section id="recipes" class="top-recipes">
-    <div class="sec-head"><div><span class="en">THIS WEEK'S RECIPES</span><h2>クビ男の貧乏レシピ</h2></div><p class="note"><span class="week" id="week-label">今週のレシピ</span>動画で作った料理の、材料と値段・作り方です。毎週月曜に入れ替えています。</p></div>
+    <div class="sec-head"><div><span class="en">THIS WEEK'S RECIPES</span><h2>クビ男の貧乏レシピ</h2></div><p class="note"><span class="week" id="week-label">今週のレシピ</span>動画で作った料理の、材料と値段・作り方です。毎週4つずつ新しいレシピを追加しています。</p></div>
     <div class="recipes">
+      <a class="recipe" href="recipes/mujina.html"><img src="images/recipes/mujina.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜キツネ・タヌキ・ムジナ③</span><b>ムジナ丼定食</b><span class="yen">70円</span></a>
+      <a class="recipe" href="recipes/tanuki.html"><img src="images/recipes/tanuki.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜キツネ・タヌキ・ムジナ②</span><b>たぬきそばセット</b><span class="yen">64円</span></a>
+      <a class="recipe" href="recipes/kitune.html"><img src="images/recipes/kitune.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜キツネ・タヌキ・ムジナ①</span><b>きつねうどん定食</b><span class="yen">78円</span></a>
+      <a class="recipe" href="recipes/tofudon.html"><img src="images/recipes/tofudon.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ</span><b>豆腐丼定食</b><span class="yen">80円</span></a>
       <a class="recipe" href="recipes/tsukune.html"><img src="images/recipes/tsukune.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">限界飯｜第32回</span><b>焼きつくね丼</b><span class="yen">45円</span></a>
       <a class="recipe" href="recipes/kinoko.html"><img src="images/recipes/kinoko.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜第31回</span><b>きのこクリームうどんセット</b><span class="yen">79円</span></a>
       <a class="recipe" href="recipes/moyasi.html"><img src="images/recipes/moyasi.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜第30回</span><b>もやし炒め定食</b><span class="yen">72円</span></a>
@@ -393,22 +397,12 @@
   render(false);
 
 
-  // 貧乏レシピ: 毎週月曜に4つを入れ替える。並びはHTMLの順番。新しいレシピはHTMLに足すだけ
+  // 貧乏レシピ: HTMLの先頭4つを出す (毎週4つ新しいレシピを上に足す)。足した日を UPDATED に書く
   (() => {
-    const box = document.querySelector("#recipes .recipes");
-    const all = [...box.querySelectorAll(".recipe")];
-    const SHOW = 4;
-    const now = new Date();
-    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    const BASE = new Date(2026, 10, 30); // 2026-11-30 (月) を0週目とする
-    const week = Math.round((monday - BASE) / (7 * 24 * 3600 * 1000));
-    if (all.length > SHOW) {
-      const start = (((week * SHOW) % all.length) + all.length) % all.length;
-      for (let i = 0; i < all.length; i++) box.appendChild(all[(start + i) % all.length]);
-    }
+    const UPDATED = new Date(2026, 11, 2); // 2026-12-02
     const wd = "日月火水木金土";
     document.getElementById("week-label").textContent =
-      `今週のレシピ ${monday.getMonth() + 1}/${monday.getDate()}（${wd[monday.getDay()]}）更新`;
+      `今週のレシピ ${UPDATED.getMonth() + 1}/${UPDATED.getDate()}（${wd[UPDATED.getDay()]}）更新`;
   })();
 
   // 動画の後ろに、ぼかしたポスターを敷く

@@ -29,6 +29,50 @@ ITEMS = {   # 楽天の商品 (index.html のカードと同じもの)
 }
 
 RECIPES = [
+    dict(slug="mujina", label="貧乏メシ｜キツネ・タヌキ・ムジナ③", name="ムジナ丼定食", yen=70, series="貧乏メシ",
+         lead="おとといはキツネ、昨日はタヌキ。今日は両方のせて、ムジナ丼です。キツネは油揚げ、タヌキは揚げ玉。同じ穴のムジナです。",
+         parts=[("ごはん", 30), ("油揚げ（半分）", 7), ("揚げ玉", 10), ("九条ネギ", 5), ("ブロッコリー", 7), ("味噌汁", 11)],
+         steps=["九条ネギを小口切りにします。",
+                "ごはんを丼に盛ります。",
+                "油揚げ（半分）を三角に切って、ごはんの上に並べます。",
+                "揚げ玉と九条ネギをのせて、つゆをかけます。",
+                "ブロッコリーと味噌汁を添えて、定食にします。"],
+         tip="油揚げ（キツネ）と揚げ玉（タヌキ）を両方のせるので「ムジナ」。地域によって呼び方が違うそうです。",
+         joke=("同じ穴のムジナ。", "仲間は募集中です。"),
+         tools=["knife", "board", "rice", "miso"]),
+    dict(slug="tanuki", label="貧乏メシ｜キツネ・タヌキ・ムジナ②", name="たぬきそばセット", yen=64, series="貧乏メシ",
+         lead="昨日はキツネ、今日はタヌキです。お稲荷さんで、キツネも少しだけ出演です。",
+         parts=[("そば", 29), ("揚げ玉", 10), ("ネギ", 3), ("ほうれん草", 5), ("お稲荷さん（油揚げ半分＋ごはん）", 17)],
+         steps=["油揚げ（半分）にごはんを詰めて、ラップで包んでお稲荷さんを作ります。",
+                "ネギを切ります。",
+                "そばをゆでて器に入れ、温かいつゆを張ります。",
+                "揚げ玉、ネギ、ほうれん草をのせます。",
+                "お稲荷さんを添えて、セットにします。"],
+         tip="お稲荷さんはラップの上で包むと、手が汚れず形も整います。",
+         joke=("キツネとタヌキがそろいました。", "次は同じ穴の…？"),
+         tools=["pot", "knife", "board", "rice"]),
+    dict(slug="kitune", label="貧乏メシ｜キツネ・タヌキ・ムジナ①", name="きつねうどん定食", yen=78, series="貧乏メシ",
+         lead="今日はきつねうどん定食。おにぎりは塩むすびです。油揚げは半分だけ。キツネも節約中です。",
+         parts=[("うどん", 38), ("油揚げ（半分）", 7), ("わかめ", 5), ("ネギ", 3), ("レタス", 10), ("ごはん（塩むすび）", 15)],
+         steps=["ごはんをラップで包んで、塩むすびを作ります。",
+                "ネギを切ります。レタスはちぎって小鉢に入れます。",
+                "うどんをゆでて器に入れ、温かいつゆを張ります。",
+                "わかめとネギをのせます。",
+                "最後に油揚げ（半分）をのせたら完成です。"],
+         tip="油揚げは半分に切っておけば、もう半分で次の日もキツネが出せます。",
+         joke=("油揚げは甘く、", "現実は甘くないです。"),
+         tools=["pot", "knife", "board", "rice"]),
+    dict(slug="tofudon", label="貧乏メシ", name="豆腐丼定食", yen=80, series="貧乏メシ",
+         lead="今日は豆腐丼定食。豆腐を温めてのせます。揚げ玉で天丼気分。サクサク感もあります。",
+         parts=[("豆腐", 21), ("ネギ", 3), ("揚げ玉", 5), ("ごはん", 30), ("ほうれん草", 10), ("味噌汁", 11)],
+         steps=["ネギを切ります。",
+                "ごはんを丼に盛ります。",
+                "温めた豆腐を、ごはんの上にのせます。",
+                "揚げ玉とネギをのせて、つゆをかけます。",
+                "ほうれん草と味噌汁を添えて、定食にします。"],
+         tip="揚げ玉は食べる直前にのせると、サクサク感が残ります。",
+         joke=("豆腐も予定も、", "真っ白です。"),
+         tools=["knife", "board", "rice", "miso"]),
     dict(slug="tsukune", no=32, name="焼きつくね丼", yen=45, series="限界飯",
          lead="肉は買えないので、豆腐ともやしでつくねを作りました。50円以内の「限界飯」シリーズ、1回目です。",
          parts=[("もやし", 5), ("豆腐", 10), ("ごはん", 30)],
@@ -112,7 +156,7 @@ PAGE = """<!doctype html>
 <nav class="wrap crumb"><a href="../index.html">クビ男の台所</a> ＞ <a href="../index.html#recipes">レシピ</a> ＞ {name}</nav>
 <main class="wrap">
   <article>
-    <p class="label">{series}｜第{no}回</p>
+    <p class="label">{label}</p>
     <h1><span>{yen}円</span>で{name}</h1>
     <p class="lead">{lead}</p>
     <div class="photos">
@@ -168,12 +212,15 @@ PAGE = """<!doctype html>
 def build():
     OUT.mkdir(exist_ok=True)
     for r in RECIPES:
+        if "label" not in r:
+            r["label"] = f'{r["series"]}｜第{r["no"]}回'
+    for r in RECIPES:
         e = {k: escape(str(v)) for k, v in r.items() if isinstance(v, (str, int))}
         parts = "\n".join(f"      <tr><th>{escape(n)}</th><td>{y}円</td></tr>" for n, y in r["parts"])
         steps = "\n".join(f"      <li>{escape(s)}</li>" for s in r["steps"])
         tools = "\n".join(
             f'      <a class="buy" href="{link(ITEMS[t][2])}" target="_blank" rel="nofollow sponsored noopener">'
-            f'<small>{escape(ITEMS[t][0])}</small>{escape(ITEMS[t][1])}<span>楽天市場で見る（PR）</span></a>' for t in r["tools"])
+            f'<small>{escape(ITEMS[t][0])}</small>{escape(ITEMS[t][1])}<span>商品を見る</span></a>' for t in r["tools"])
         others = "\n".join(f'      <li><a href="{o["slug"]}.html">{escape(o["name"])}</a><span>{o["yen"]}円</span></li>'
                            for o in RECIPES if o is not r)
         desc = f'{r["yen"]}円で{r["name"]}。材料と値段、作り方を紹介します。会社をクビになった男の、1食100円以内の貧乏メシ。'
@@ -182,7 +229,7 @@ def build():
         (OUT / f'{r["slug"]}.html').write_text(html, encoding="utf-8")
     cards = "\n".join(
         f'      <a class="recipe" href="recipes/{r["slug"]}.html"><img src="images/recipes/{r["slug"]}.jpg" alt="" width="540" height="960" loading="lazy">'
-        f'<span class="tag">{escape(r["series"])}｜第{r["no"]}回</span><b>{escape(r["name"])}</b><span class="yen">{r["yen"]}円</span></a>'
+        f'<span class="tag">{escape(r["label"])}</span><b>{escape(r["name"])}</b><span class="yen">{r["yen"]}円</span></a>'
         for r in RECIPES)
     (HERE / "_recipe_cards.html").write_text(cards, encoding="utf-8")
     print("done", len(RECIPES), "pages")
