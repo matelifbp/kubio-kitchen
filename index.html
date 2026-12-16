@@ -257,6 +257,10 @@
   <section id="recipes" class="top-recipes">
     <div class="sec-head"><div><span class="en">THIS WEEK'S RECIPES</span><h2>クビ男の貧乏レシピ</h2></div><p class="note"><span class="week" id="week-label">今週のレシピ</span>動画で作った料理の、材料と値段・作り方です。毎週4つずつ新しいレシピを追加しています。</p></div>
     <div class="recipes">
+      <a class="recipe" href="recipes/napa.html"><img src="images/recipes/napa.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜第52回</span><b>納豆パスタ定食</b><span class="yen">70円</span></a>
+      <a class="recipe" href="recipes/katu.html"><img src="images/recipes/katu.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜第51回</span><b>ハムカツカレー</b><span class="yen">98円</span></a>
+      <a class="recipe" href="recipes/hamu.html"><img src="images/recipes/hamu.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜第50回</span><b>ハムカツ定食</b><span class="yen">84円</span></a>
+      <a class="recipe" href="recipes/sui.html"><img src="images/recipes/sui.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜第49回</span><b>水餃子定食</b><span class="yen">72円</span></a>
       <a class="recipe" href="recipes/mujina.html"><img src="images/recipes/mujina.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜キツネ・タヌキ・ムジナ③</span><b>ムジナ丼定食</b><span class="yen">70円</span></a>
       <a class="recipe" href="recipes/tanuki.html"><img src="images/recipes/tanuki.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜キツネ・タヌキ・ムジナ②</span><b>たぬきそばセット</b><span class="yen">64円</span></a>
       <a class="recipe" href="recipes/kitune.html"><img src="images/recipes/kitune.jpg" alt="" width="540" height="960" loading="lazy"><span class="tag">貧乏メシ｜キツネ・タヌキ・ムジナ①</span><b>きつねうどん定食</b><span class="yen">78円</span></a>
@@ -408,7 +412,7 @@
 
   // 貧乏レシピ: HTMLの先頭4つを出す (毎週4つ新しいレシピを上に足す)。足した日を UPDATED に書く
   (() => {
-    const UPDATED = new Date(2026, 11, 2); // 2026-12-02
+    const UPDATED = new Date(2026, 11, 16); // 2026-12-16
     const wd = "日月火水木金土";
     document.getElementById("week-label").textContent =
       `今週のレシピ ${UPDATED.getMonth() + 1}/${UPDATED.getDate()}（${wd[UPDATED.getDay()]}）更新`;
